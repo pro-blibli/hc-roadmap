@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Credit Philippines — 6-Month Experimentation Roadmap | Talon.One</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#040D21; --blue:#1A4BFF; --blue2:#2D5CFF; --cyan:#00D4C8;
+  --lime:#C8F234; --lime-dk:#8aab00; --cream:#F0E8D8;
+  --page-bg:#F7F8FA; --surface:#FFFFFF; --dark-card:#0A1628; --code-bg:#050E1E;
+  --text:#111827; --muted:#6B7280;
+  --w90:rgba(255,255,255,0.9); --faint:rgba(240,232,216,0.65);
+  --border:#E8ECF0; --border-vis:#D1D5DB;
+  --border-dk:rgba(255,255,255,0.07); --border-dk2:rgba(255,255,255,0.14);
+  --success:#059669; --warn:#D97706; --error:#DC2626;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;color:var(--text);background:var(--page-bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.section{padding:96px 0}
+.bg-navy{background:var(--navy);color:#fff}
+.bg-grey{background:var(--page-bg);color:var(--text)}
+.bg-white{background:var(--surface);color:var(--text)}
+.bg-cream{background:var(--cream);color:var(--navy)}
+
+/* Sticky nav */
+nav{position:sticky;top:0;z-index:100;background:rgba(4,13,33,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-dk2);height:56px;display:flex;align-items:center;padding:0 32px}
+nav .nav-inner{display:flex;align-items:center;gap:32px;max-width:1280px;width:100%;margin:0 auto}
+nav .logo{color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.02em}
+nav .logo .dot{color:var(--cyan)}
+nav .links{display:flex;gap:24px;margin-left:auto}
+nav .links a{color:var(--faint);text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:0.01em;transition:color 0.15s}
+nav .links a:hover{color:var(--cyan)}
+
+/* Hero */
+.hero{background:radial-gradient(circle at 20% 30%,rgba(0,212,200,0.06) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(200,242,52,0.045) 0%,transparent 40%),linear-gradient(135deg,var(--navy) 0%,#0A1E4A 60%,var(--blue) 150%);color:#fff;padding:140px 0 120px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:28px}
+.hero-eyebrow::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1.hero-h{font-family:'Syne',sans-serif;font-size:clamp(40px,5.2vw,68px);font-weight:800;line-height:1.02;letter-spacing:-0.03em;max-width:1000px;margin-bottom:28px}
+h1.hero-h .accent{color:var(--cyan)}
+h1.hero-h .accent2{background:linear-gradient(92deg,var(--lime) 0%,#ffe065 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:17px;line-height:1.6;color:var(--faint);max-width:820px;margin-bottom:48px}
+.hero-thesis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin-bottom:56px}
+.thesis-card{background:rgba(255,255,255,0.04);border:1px solid var(--border-dk2);border-radius:14px;padding:26px 24px;position:relative;overflow:hidden}
+.thesis-card::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--cyan)}
+.thesis-card:nth-child(2)::before{background:var(--lime)}
+.thesis-card:nth-child(3)::before{background:var(--blue2)}
+.thesis-num{font-family:'DM Mono',monospace;font-size:12px;color:var(--cyan);margin-bottom:10px;letter-spacing:0.08em}
+.thesis-card:nth-child(2) .thesis-num{color:var(--lime)}
+.thesis-card:nth-child(3) .thesis-num{color:var(--blue2)}
+.thesis-card h4{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.3}
+.thesis-card p{font-size:13.5px;color:var(--faint);line-height:1.55}
+.hero-meta{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;border-top:1px solid var(--border-dk2);padding-top:32px}
+.hero-meta-cell{display:flex;flex-direction:column;gap:6px}
+.hero-meta-cell .lbl{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--cyan)}
+.hero-meta-cell .val{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#fff;line-height:1.1}
+.hero-meta-cell .sub{font-size:12px;color:var(--faint)}
+
+/* Section headers */
+.section-eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;padding:6px 12px;border-radius:100px;margin-bottom:18px}
+.bg-white .section-eyebrow,.bg-grey .section-eyebrow{background:rgba(26,75,255,0.08);color:var(--blue);border:1px solid rgba(26,75,255,0.18)}
+.bg-cream .section-eyebrow{background:rgba(4,13,33,0.06);color:var(--navy);border:1px solid rgba(4,13,33,0.12)}
+.bg-navy .section-eyebrow{background:rgba(0,212,200,0.10);color:var(--cyan);border:1px solid rgba(0,212,200,0.25)}
+h2{font-family:'Syne',sans-serif;font-size:clamp(30px,3.6vw,46px);font-weight:700;line-height:1.08;letter-spacing:-0.02em;margin-bottom:14px}
+h2 .accent{color:var(--blue)}
+.bg-navy h2 .accent{color:var(--cyan)}
+.bg-cream h2 .accent{color:var(--blue)}
+.section-lead{font-size:16px;line-height:1.55;color:var(--muted);max-width:820px;margin-bottom:56px}
+.bg-navy .section-lead{color:var(--faint)}
+.bg-cream .section-lead{color:var(--navy);opacity:0.75}
+
+/* Baseline tiles */
+.baseline-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.baseline-tile{background:var(--surface);border:1px solid var(--border-vis);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.baseline-tile .kpi-lbl{font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+.baseline-tile .kpi-val{font-family:'Syne',sans-serif;font-size:30px;font-weight:700;color:var(--navy);line-height:1.05}
+.baseline-tile .kpi-val .unit{font-size:15px;font-weight:600;color:var(--muted);margin-left:4px}
+.baseline-tile .kpi-src{font-size:11px;color:var(--muted);margin-top:6px;padding-top:10px;border-top:1px dashed var(--border)}
+.baseline-tile.pending .kpi-val{color:var(--warn)}
+.baseline-callout{margin-top:28px;padding:18px 22px;background:rgba(217,119,6,0.06);border-left:3px solid var(--warn);border-radius:8px;font-size:13.5px;color:var(--text);max-width:900px}
+.baseline-callout strong{color:var(--warn)}
+
+/* Gap matrix */
+.matrix-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border-vis)}
+.matrix{width:100%;border-collapse:collapse;background:var(--surface);font-size:13.5px}
+.matrix thead th{background:var(--navy);color:#fff;padding:16px 14px;text-align:left;font-weight:700;font-size:12px;letter-spacing:0.04em;border-right:1px solid var(--border-dk2)}
+.matrix thead th.you{background:linear-gradient(180deg,#0c2651 0%,var(--navy) 100%);position:relative}
+.matrix thead th.you::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--cyan)}
+.matrix tbody td{padding:13px 14px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);vertical-align:top}
+.matrix tbody td:first-child{font-weight:600;color:var(--navy);background:var(--page-bg);min-width:220px}
+.matrix tbody td.you{background:rgba(0,212,200,0.05);border-left:2px solid var(--cyan);border-right:2px solid var(--cyan)}
+.matrix tbody tr:last-child td{border-bottom:none}
+.match-yes{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(5,150,105,0.12);color:var(--success);font-weight:800;font-size:12px}
+.match-no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(220,38,38,0.10);color:var(--error);font-weight:800;font-size:12px}
+.match-dash{color:var(--muted);font-weight:600}
+
+/* Gap callouts */
+.gap-callouts{margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.gap-callout{background:var(--surface);border:1px solid var(--border-vis);border-left:4px solid var(--blue);border-radius:12px;padding:22px 24px}
+.gap-callout .gc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gap-callout .gc-mech{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--navy)}
+.gap-callout .gc-score{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);font-weight:600}
+.gap-callout .gc-score .s{color:var(--lime-dk);font-weight:800;font-family:'DM Mono',monospace}
+.gap-callout p{font-size:13.5px;line-height:1.55;color:var(--text)}
+.gap-callout .gc-beat{font-size:11.5px;color:var(--muted);margin-top:8px;letter-spacing:0.01em}
+.gap-callout .gc-beat strong{color:var(--navy)}
+
+/* Hypothesis cards */
+.hypo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.hypo-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px 26px 22px;position:relative;display:flex;flex-direction:column;gap:14px}
+.hypo-card.cashback{border-left:4px solid var(--cyan)}
+.hypo-card.discount{border-left:4px solid var(--lime-dk)}
+.hypo-card.referral{border-left:4px solid var(--blue)}
+.hypo-card.tiers{border-left:4px solid #a78bfa}
+.hypo-card.challenges{border-left:4px solid #ec4899}
+.hypo-card.gamification{border-left:4px solid var(--warn)}
+.hypo-card.gwp{border-left:4px solid #10b981}
+.hypo-card.partner{border-left:4px solid var(--blue2)}
+.hypo-card.personalized{border-left:4px solid var(--cyan)}
+.hypo-card.coupons{border-left:4px solid var(--lime-dk)}
+.hypo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hypo-id{display:inline-flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;background:var(--navy);color:#fff;letter-spacing:0.04em;flex-shrink:0}
+.hypo-stars{display:inline-flex;align-items:center;gap:2px;font-size:14px}
+.star-on{color:var(--blue)}
+.star-off{color:var(--border-vis)}
+.hypo-stmt{font-family:'Inter',sans-serif;font-size:15px;font-weight:500;color:var(--navy);line-height:1.5}
+.hypo-stmt .pill{display:inline-block;font-weight:700;padding:1px 6px;border-radius:4px;font-size:14px}
+.hypo-stmt .pill-mech{background:rgba(26,75,255,0.1);color:var(--blue)}
+.hypo-stmt .pill-aud{background:rgba(0,212,200,0.12);color:#064e4a}
+.hypo-stmt .pill-sku{background:rgba(200,242,52,0.22);color:#2a3a00}
+.hypo-stmt .pill-kpi{background:rgba(167,139,250,0.18);color:#4c1d95}
+.hypo-meta{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px dashed var(--border-vis)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:0.02em}
+.tag.cashback{background:rgba(0,212,200,0.12);border:1px solid var(--cyan);color:#064e4a}
+.tag.discount{background:rgba(200,242,52,0.18);border:1px solid var(--lime-dk);color:#2a3a00}
+.tag.referral{background:rgba(26,75,255,0.1);border:1px solid var(--blue);color:var(--blue)}
+.tag.tiers{background:rgba(167,139,250,0.14);border:1px solid #a78bfa;color:#4c1d95}
+.tag.challenges{background:rgba(236,72,153,0.12);border:1px solid #ec4899;color:#9d174d}
+.tag.gamification{background:rgba(217,119,6,0.1);border:1px solid var(--warn);color:var(--warn)}
+.tag.gwp{background:rgba(16,185,129,0.1);border:1px solid #10b981;color:#065f46}
+.tag.partner{background:rgba(45,92,255,0.1);border:1px solid var(--blue2);color:var(--blue)}
+.tag.coupons{background:rgba(138,171,0,0.12);border:1px solid var(--lime-dk);color:#2a3a00}
+.tag.aud{background:var(--page-bg);border:1px solid var(--border-vis);color:var(--text)}
+.tag.sku{background:var(--cream);border:1px solid rgba(4,13,33,0.12);color:var(--navy)}
+.tag.effort-S{background:rgba(5,150,105,0.08);border:1px solid rgba(5,150,105,0.25);color:var(--success)}
+.tag.effort-M{background:rgba(217,119,6,0.08);border:1px solid rgba(217,119,6,0.25);color:var(--warn)}
+.tag.effort-L{background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.25);color:var(--error)}
+.hypo-control{font-size:11.5px;color:var(--muted);font-style:italic;padding-top:4px}
+.hypo-control strong{color:var(--navy);font-weight:700;font-style:normal}
+
+/* Calendar months */
+.cal-wrap{display:flex;flex-direction:column;gap:24px}
+.phase-band{display:flex;align-items:center;gap:14px;margin:28px 0 8px;padding:10px 18px;border-radius:10px;background:rgba(26,75,255,0.06);border:1px solid rgba(26,75,255,0.18)}
+.phase-band.emotional{background:rgba(236,72,153,0.06);border-color:rgba(236,72,153,0.22)}
+.phase-band.stack{background:rgba(16,185,129,0.06);border-color:rgba(16,185,129,0.22)}
+.phase-band .p-dot{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.phase-band.emotional .p-dot{background:#ec4899}
+.phase-band.stack .p-dot{background:#10b981}
+.phase-band .p-lbl{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--navy);letter-spacing:0.02em;text-transform:uppercase}
+.phase-band .p-desc{font-size:12.5px;color:var(--muted);margin-left:auto}
+.phase-band:first-child{margin-top:0}
+
+.month-block{background:var(--surface);border:1px solid var(--border-vis);border-radius:16px;overflow:hidden}
+.month-head{display:flex;align-items:center;justify-content:space-between;padding:20px 26px;background:linear-gradient(180deg,#0A1628 0%,var(--navy) 100%);color:#fff;border-bottom:1px solid var(--border-dk2)}
+.month-head .m-num{display:flex;align-items:center;gap:14px}
+.month-head .m-num .m-circle{width:42px;height:42px;border-radius:10px;background:rgba(0,212,200,0.14);border:1px solid var(--cyan);color:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px}
+.month-head .m-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.01em}
+.month-head .m-sub{font-size:12px;color:var(--faint);margin-top:2px}
+.month-head .m-tag{font-size:10.5px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;padding:6px 12px;border-radius:100px;background:rgba(0,212,200,0.12);color:var(--cyan);border:1px solid rgba(0,212,200,0.3)}
+.month-body{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+.challenge{padding:26px 26px 24px;border-right:1px solid var(--border)}
+.challenge:last-child{border-right:none}
+.challenge-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.challenge-id{font-family:'DM Mono',monospace;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--navy);color:#fff;letter-spacing:0.04em}
+.challenge-hypo-ref{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)}
+.challenge-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:14px}
+.challenge-title .accent-cash{color:#0a7468}
+.challenge-title .accent-lime{color:#5a7700}
+.ch-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:12.5px;margin-bottom:14px;padding:14px 0;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border)}
+.ch-fields dt{color:var(--muted);font-weight:600;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase}
+.ch-fields dd{color:var(--text);font-weight:600;font-family:'DM Mono',monospace;font-size:12px}
+.ch-outcome{font-size:12.5px;color:var(--text);margin-bottom:12px}
+.ch-outcome strong{color:var(--navy)}
+.ch-criteria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ch-crit-cell{padding:10px 12px;border-radius:8px;font-size:11.5px;line-height:1.4}
+.ch-crit-cell.graduate{background:rgba(5,150,105,0.07);border:1px solid rgba(5,150,105,0.22);color:#064e4a}
+.ch-crit-cell.kill{background:rgba(220,38,38,0.06);border:1px solid rgba(220,38,38,0.2);color:#7a1d1d}
+.ch-crit-cell .cl{display:block;font-weight:800;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:3px}
+.ch-crit-cell.graduate .cl{color:var(--success)}
+.ch-crit-cell.kill .cl{color:var(--error)}
+.ch-prim{font-size:11px;color:var(--muted);line-height:1.5;padding-top:8px;border-top:1px dashed var(--border)}
+.ch-prim .prim-lbl{font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:0.1em;font-size:10px;display:block;margin-bottom:4px}
+.ch-prim code{font-family:'DM Mono',monospace;font-size:11px;color:var(--navy);background:rgba(26,75,255,0.06);padding:1px 5px;border-radius:3px;margin-right:3px;display:inline-block;margin-bottom:3px}
+
+/* Iteration loop */
+.loop-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:48px}
+.loop-step{background:rgba(255,255,255,0.04);border:1px solid var(--border-dk2);border-radius:14px;padding:28px 24px;position:relative}
+.loop-step .step-num{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:var(--cyan);margin-bottom:10px;letter-spacing:0.08em}
+.loop-step h4{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.25}
+.loop-step p{font-size:13px;color:var(--faint);line-height:1.55}
+.loop-step:not(:last-child)::after{content:"→";position:absolute;top:50%;right:-14px;transform:translateY(-50%);color:var(--cyan);font-size:18px;font-weight:700;z-index:2}
+.loop-decide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.loop-decide div{padding:10px 12px;border-radius:8px;font-size:11.5px;font-weight:700;text-align:center;letter-spacing:0.04em}
+.loop-decide .win{background:rgba(5,150,105,0.16);color:#6ee7b7;border:1px solid rgba(5,150,105,0.3)}
+.loop-decide .kil{background:rgba(220,38,38,0.12);color:#fca5a5;border:1px solid rgba(220,38,38,0.25)}
+.loop-decide .unc{background:rgba(217,119,6,0.12);color:#fcd34d;border:1px solid rgba(217,119,6,0.25)}
+
+.lab-callout{background:rgba(0,212,200,0.08);border:1px solid rgba(0,212,200,0.3);border-left:4px solid var(--cyan);border-radius:14px;padding:32px 36px;display:flex;gap:24px;align-items:center}
+.lab-callout .lab-icon{width:56px;height:56px;flex-shrink:0;border-radius:12px;background:rgba(0,212,200,0.16);display:flex;align-items:center;justify-content:center;font-size:26px}
+.lab-callout h4{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.25}
+.lab-callout p{font-size:14px;color:var(--faint);line-height:1.55}
+
+/* Next steps */
+.next-section{background:linear-gradient(135deg,var(--blue) 0%,#0D3ACC 60%,var(--cyan) 160%);color:#fff;padding:96px 0}
+.next-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.next-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:18px;padding:36px 32px;color:#fff;backdrop-filter:blur(8px)}
+.next-card h3{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;margin-bottom:12px;line-height:1.2}
+.next-card p{font-size:14px;color:rgba(255,255,255,0.88);margin-bottom:20px;line-height:1.55}
+.next-card .next-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:8px;background:var(--lime);color:var(--navy);font-weight:700;font-size:13px;text-decoration:none;letter-spacing:0.02em}
+.next-card .next-skill{font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.8);display:block;margin-bottom:10px;letter-spacing:0.04em}
+.next-card ul{list-style:none;padding-top:18px;border-top:1px solid rgba(255,255,255,0.15);margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.next-card ul li{font-size:12.5px;color:rgba(255,255,255,0.85);padding-left:18px;position:relative}
+.next-card ul li::before{content:"→";position:absolute;left:0;color:var(--lime);font-weight:700}
+
+/* Footer */
+footer{background:var(--navy);color:var(--faint);padding:48px 0 42px;border-top:1px solid var(--border-dk2)}
+footer .foot-inner{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px}
+footer h5{color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:12px;letter-spacing:0.02em}
+footer p,footer li{font-size:12px;color:var(--faint);line-height:1.6}
+footer ul{list-style:none}
+footer ul li{margin-bottom:4px}
+footer code{font-family:'DM Mono',monospace;font-size:11px;color:var(--cyan);background:rgba(0,212,200,0.06);padding:1px 6px;border-radius:3px}
+
+@media (max-width:900px){
+  .hero-thesis,.next-grid,.hypo-grid,.loop-steps,.gap-callouts,.month-body,.baseline-grid,.hero-meta{grid-template-columns:1fr}
+  .hero-meta{gap:10px}
+  .challenge{border-right:none;border-bottom:1px solid var(--border)}
+  .challenge:last-child{border-bottom:none}
+  footer .foot-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="logo">Talon<span class="dot">.</span>One</span>
+    <div class="links">
+      <a href="#baseline">Baseline</a>
+      <a href="#gaps">Gaps</a>
+      <a href="#hypotheses">Hypotheses</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#loop">Iterate</a>
+      <a href="#next">Next</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">6-Month Experimentation Roadmap · Q2 2026</div>
+    <h1 class="hero-h">Home Credit Philippines' test calendar: <span class="accent">iterate to win,</span> don't <span class="accent2">ship a static design.</span></h1>
+    <p class="hero-lead">Most loyalty "programs" fail because they lock in the answer on day one. This roadmap treats every missing mechanic as a hypothesis — month-by-month challenges with graduate/kill criteria, not a rebuild. Talon.One is the experimentation engine. Home Credit owns the iteration.</p>
+
+    <div class="hero-thesis">
+      <div class="thesis-card">
+        <div class="thesis-num">01 / WHERE COMPETITORS LEAD</div>
+        <h4>Home Credit hemorrhages at the active-user stage.</h4>
+        <p>Kredivo runs missions, tiers, and per-transaction games. Home Credit runs a 300-point monthly cap and nothing else. Competitors win 12 of 19 contested incentive battles.</p>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-num">02 / WHERE TO TEST FIRST</div>
+        <h4>The foundation is broken before the emotional layer matters.</h4>
+        <p>Months 1–2 fix the transactional base: welcome bonus, repayment booster, tier ladder, always-on referral. You can't mission your way out of a ₱300/month earn ceiling.</p>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-num">03 / HOW MONTHS 1–3 GO LIVE</div>
+        <h4>Sandbox becomes the permanent lab.</h4>
+        <p>Months 1–3 hand off to <code style="font-family:'DM Mono',monospace;font-size:12px;color:var(--cyan)">sandbox-demo-builder</code> as real T1 campaigns. Months 4–6 stay on the roadmap until winners from earlier tests shape them.</p>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-meta-cell">
+        <span class="lbl">Vertical</span>
+        <span class="val">Consumer lending</span>
+        <span class="sub">BNPL · POS lending · cards</span>
+      </div>
+      <div class="hero-meta-cell">
+        <span class="lbl">Customer base</span>
+        <span class="val">16M</span>
+        <span class="sub">yearly active members</span>
+      </div>
+      <div class="hero-meta-cell">
+        <span class="lbl">Annual tx volume</span>
+        <span class="val">~30M</span>
+        <span class="sub">repayments + new loans (est)</span>
+      </div>
+      <div class="hero-meta-cell">
+        <span class="lbl">Months 1–3 live</span>
+        <span class="val">6 challenges</span>
+        <span class="sub">to sandbox-demo-builder</span>
+      </div>
+      <div class="hero-meta-cell">
+        <span class="lbl">Months 4–6 plan</span>
+        <span class="val">6 challenges</span>
+        <span class="sub">shaped by Month 1–3 winners</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-grey" id="baseline">
+  <div class="wrap">
+    <div class="section-eyebrow">Month 0 · Baseline</div>
+    <h2>Before any test runs, <span class="accent">this is the floor.</span></h2>
+    <p class="section-lead">Without a pre-test baseline, lift can't be proven. Three KPIs come from the competitor analysis; two need Home Credit telemetry (flagged). Every challenge compares back to this snapshot — not to a prior month's noisy number.</p>
+
+    <div class="baseline-grid">
+      <div class="baseline-tile">
+        <span class="kpi-lbl">Loyalty enrolment</span>
+        <span class="kpi-val">~40<span class="unit">%</span></span>
+        <span class="kpi-src">Est. vs 60–70% target · source: competitor analysis</span>
+      </div>
+      <div class="baseline-tile pending">
+        <span class="kpi-lbl">On-time repayment</span>
+        <span class="kpi-val">TBC</span>
+        <span class="kpi-src">AE required — primary lending KPI</span>
+      </div>
+      <div class="baseline-tile pending">
+        <span class="kpi-lbl">Re-application 90d</span>
+        <span class="kpi-val">TBC</span>
+        <span class="kpi-src">AE required — retention proxy</span>
+      </div>
+      <div class="baseline-tile">
+        <span class="kpi-lbl">Referral rate</span>
+        <span class="kpi-val">0<span class="unit">%</span></span>
+        <span class="kpi-src">No public referral program today</span>
+      </div>
+      <div class="baseline-tile">
+        <span class="kpi-lbl">App DAU / MAU</span>
+        <span class="kpi-val">~8<span class="unit">%</span></span>
+        <span class="kpi-src">Est. low · bill-pay-only pattern</span>
+      </div>
+    </div>
+
+    <div class="baseline-callout"><strong>AE action required:</strong> before Month 1, pull actual on-time repayment rate and 90-day re-application rate from collections + originations telemetry. Two TBCs blocks challenge M1.2 kill criteria from being numeric.</div>
+  </div>
+</section>
+
+<section class="section bg-white" id="gaps">
+  <div class="wrap">
+    <div class="section-eyebrow">Layer 1 · Gap Snapshot</div>
+    <h2>What competitors run that <span class="accent">Home Credit doesn't.</span></h2>
+    <p class="section-lead">A 5-brand mechanics grid pulled directly from the Q2 2026 competitive analysis. Kredivo (Indonesia) is the regional gold standard at 4.8/5. Home Credit sits at 2.2/5 alongside BillEase. The gap is not cash — it's mechanism breadth.</p>
+
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Mechanic</th>
+            <th class="you">Home Credit PH</th>
+            <th>Cashalo</th>
+            <th>BillEase</th>
+            <th>Afterpay</th>
+            <th>Kredivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Welcome bonus (eKYC / first tx)</td><td class="you"><span class="match-no">✕</span></td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td>Partner codes</td><td><span class="match-yes">✓</span> 25–250K pts</td></tr>
+          <tr><td>Points cashback (wallet)</td><td class="you"><span class="match-yes">✓</span> Capped 300/mo</td><td><span class="match-dash">—</span></td><td>Campaign-only</td><td><span class="match-yes">✓</span> Pulse (legacy)</td><td><span class="match-yes">✓</span> Up to 1M/mo</td></tr>
+          <tr><td>Discount promos (0% events)</td><td class="you"><span class="match-yes">✓</span></td><td><span class="match-dash">—</span></td><td><span class="match-yes">✓</span></td><td><span class="match-yes">✓</span></td><td><span class="match-yes">✓</span></td></tr>
+          <tr><td>Tier ladder (spend-based)</td><td class="you"><span class="match-no">✕</span> Single tier</td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td><span class="match-yes">✓</span> 3 tiers</td><td><span class="match-yes">✓</span> 5 tiers</td></tr>
+          <tr><td>Repayment booster (per on-time pmt)</td><td class="you"><span class="match-no">✕</span></td><td>Limit growth</td><td>Limit boost</td><td><span class="match-yes">✓</span> 10pts/pmt</td><td><span class="match-yes">✓</span> Game spin</td></tr>
+          <tr><td>Always-on referral</td><td class="you"><span class="match-no">✕</span></td><td><span class="match-yes">✓</span> ₱100+₱200</td><td>Partner codes</td><td><span class="match-no">✕</span> discontinued</td><td><span class="match-yes">✓</span> Uncapped</td></tr>
+          <tr><td>Multi-step missions (4+ week)</td><td class="you"><span class="match-no">✕</span></td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td>Afterpay Day only</td><td><span class="match-yes">✓</span> 6+/year</td></tr>
+          <tr><td>Streaks / badges / achievements</td><td class="you"><span class="match-no">✕</span></td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td><span class="match-yes">✓</span> Tier badges</td><td><span class="match-yes">✓</span> Klab + missions</td></tr>
+          <tr><td>Per-transaction game / surprise</td><td class="you"><span class="match-no">✕</span> via MoEngage, no reward</td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td><span class="match-yes">✓</span> Every tx</td></tr>
+          <tr><td>Voucher marketplace (broad)</td><td class="you"><span class="match-no">✕</span> 3–4 categories</td><td><span class="match-dash">—</span></td><td>Partner codes</td><td>Nift brands</td><td><span class="match-yes">✓</span> 10K+ merchants</td></tr>
+          <tr><td>Auto-apply best voucher</td><td class="you"><span class="match-no">✕</span></td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td><span class="match-yes">✓</span></td></tr>
+          <tr><td>Cross-product attach (card ↔ cash loan)</td><td class="you"><span class="match-yes">✓</span> Dual earn (no bonus)</td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td>Flexi Card</td></tr>
+          <tr><td>Birthday / anniversary triggers</td><td class="you"><span class="match-no">✕</span></td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td><span class="match-dash">—</span></td><td>Implied in missions</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gap-callouts">
+      <div class="gap-callout">
+        <div class="gc-head"><span class="gc-mech">Always-on referral</span><span class="gc-score">Gap score <span class="s">5/5</span></span></div>
+        <p>11M existing customers — monetised for ₱0 of acquisition. Kredivo pays up to 250K Points (~₱870) per qualified referral. Cashalo pays ₱100 + ₱200 on milestones. Home Credit has no public program.</p>
+        <div class="gc-beat"><strong>Beat:</strong> even Cashalo's milestone model outperforms zero. Don't overthink the reward — ship a baseline.</div>
+      </div>
+      <div class="gap-callout">
+        <div class="gc-head"><span class="gc-mech">Tier ladder (fix the 300-pt cap)</span><span class="gc-score">Gap score <span class="s">4/5</span></span></div>
+        <p>The ₱300/month earn ceiling tells a mature borrower their incremental transactions are worth zero. Kredivo's 5-tier Klab scales rewards to volume. Afterpay's 3-tier Pulse did the same.</p>
+        <div class="gc-beat"><strong>Beat:</strong> tiers aren't a "recommended design" — they're the mechanism for letting the cap float with behaviour.</div>
+      </div>
+      <div class="gap-callout">
+        <div class="gc-head"><span class="gc-mech">Repayment booster</span><span class="gc-score">Gap score <span class="s">4/5</span></span></div>
+        <p>Afterpay's Pulse proved 10pts per on-time payment drove on-time rate materially higher. Home Credit rewards the transaction that started the loan, not the behaviour that makes the loan profitable.</p>
+        <div class="gc-beat"><strong>Beat:</strong> the KPI that matters (on-time rate) has no active incentive attached to it today.</div>
+      </div>
+      <div class="gap-callout">
+        <div class="gc-head"><span class="gc-mech">Multi-step missions</span><span class="gc-score">Gap score <span class="s">5/5</span></span></div>
+        <p>Stated pain: "Low app engagement — customers only visit to research or pay bills." Missions are the counter. Kredivo ships 6+ per year giving users 4–8 reasons to open the app over 30–45 days. Home Credit ships zero.</p>
+        <div class="gc-beat"><strong>Beat:</strong> test one Filipino-calendar-native mission (Bayanihan / ber-months) before committing to year-round cadence.</div>
+      </div>
+      <div class="gap-callout">
+        <div class="gc-head"><span class="gc-mech">Welcome bonus on first qualified tx</span><span class="gc-score">Gap score <span class="s">5/5</span></span></div>
+        <p>Kredivo grants 25K–250K Points on account approval. Home Credit gives ₱0 unless a campaign is running. A new borrower's first 30 days predict everything — and the current flow rewards nothing.</p>
+        <div class="gc-beat"><strong>Beat:</strong> the MoEngage webhook for <code style="font-family:'DM Mono',monospace;font-size:11.5px">eKYC_completed</code> already fires. Catching it in T1 is a days-not-weeks deploy.</div>
+      </div>
+      <div class="gap-callout">
+        <div class="gc-head"><span class="gc-mech">Voucher marketplace depth</span><span class="gc-score">Gap score <span class="s">3/5</span></span></div>
+        <p>Kredivo's "Voucher Saya" auto-applies the best voucher across 10K+ merchants. Home Credit offers 3–4 categories manually selected. The partner footprint already exists (15K+ stores) — the redemption surface doesn't.</p>
+        <div class="gc-beat"><strong>Beat:</strong> start with 4–6 top brands (Jollibee, Mercury, Watsons, Coffee Bean), not 10K.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-cream" id="hypotheses">
+  <div class="wrap">
+    <div class="section-eyebrow">Layer 2 · Hypothesis Library</div>
+    <h2>Thirteen testable hypotheses, <span class="accent">ordered by competitive gap.</span></h2>
+    <p class="section-lead">Each hypothesis names the mechanic, audience, SKU category, KPI lift range, and control. Nothing is recommended as a launch — everything is framed as something to prove. Cashback tests (cyan border) and discount tests (lime border) are deliberately split, never variants of the same campaign.</p>
+
+    <div class="hypo-grid">
+      <div class="hypo-card referral">
+        <div class="hypo-head"><span class="hypo-id">H1</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></span></div>
+        <p class="hypo-stmt">Always-on <span class="pill pill-mech">referral</span> with <strong>₱150 advocate + ₱100 referee on loan approval</strong>, +<strong>₱200 advocate on referee's first on-time repayment</strong> for <span class="pill pill-aud">high-value</span> advocates drives new-customer acquisition <span class="pill pill-kpi">+7–12%</span> vs. paid social CAC of ₱350.</p>
+        <div class="hypo-meta">
+          <span class="tag referral">Referral</span><span class="tag aud">High-value</span><span class="tag sku">All SKU</span><span class="tag effort-M">M · 1–3 wks</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> paid Meta / TikTok acquisition at current CAC. <strong>Prereq data:</strong> advocate_id, referral_code, referee_loan_status, first_repayment_webhook.</p>
+      </div>
+
+      <div class="hypo-card referral">
+        <div class="hypo-head"><span class="hypo-id">H2</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></span></div>
+        <p class="hypo-stmt"><span class="pill pill-mech">Family referral</span> variant — <strong>₱500 group bonus</strong> when 3 referred family members complete first loan + repayment — for <span class="pill pill-aud">lapsed</span> advocates drives dormant-account reactivation <span class="pill pill-kpi">+4–8%</span> vs. Cashalo single-milestone control.</p>
+        <div class="hypo-meta">
+          <span class="tag referral">Referral</span><span class="tag aud">Lapsed</span><span class="tag sku">Cash loan</span><span class="tag effort-M">M · 1–3 wks</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> standard H1 single-advocate referral. <strong>Prereq data:</strong> referrer_group_id, count_of_qualified_referees.</p>
+      </div>
+
+      <div class="hypo-card gwp">
+        <div class="hypo-head"><span class="hypo-id">H3</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></span></div>
+        <p class="hypo-stmt"><span class="pill pill-mech">Welcome bonus</span> — <strong>₱100 HC Points</strong> on eKYC + first qualified repayment within 45 days — for <span class="pill pill-aud">new</span> borrowers on <span class="pill pill-sku">cash loan (HCQwarta)</span> drives <span class="pill pill-kpi">first-repayment-on-time rate +8–14%</span> vs. no-bonus control.</p>
+        <div class="hypo-meta">
+          <span class="tag gwp">Points / GWP</span><span class="tag aud">New</span><span class="tag sku">Cash loan</span><span class="tag effort-S">S · &lt;1 wk</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> current zero-welcome flow. <strong>Prereq data:</strong> <code style="font-family:'DM Mono',monospace;font-size:11.5px">eKYC_completed</code> + <code style="font-family:'DM Mono',monospace;font-size:11.5px">first_repayment_posted</code> MoEngage webhooks (already firing).</p>
+      </div>
+
+      <div class="hypo-card tiers">
+        <div class="hypo-head"><span class="hypo-id">H4</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></span></div>
+        <p class="hypo-stmt">Adding <span class="pill pill-mech">3-tier ladder</span> (Kasama / Kabalikat / Kapamilya) with <strong>rising earn caps 300 → 600 → 1,000 pts per cycle</strong> for <span class="pill pill-aud">active</span> borrowers drives <span class="pill pill-kpi">monthly transaction volume +12–18%</span> in last 30 days of tier qualification vs. flat-cap control.</p>
+        <div class="hypo-meta">
+          <span class="tag tiers">Tiers</span><span class="tag aud">Active</span><span class="tag sku">All SKU</span><span class="tag effort-L">L · 3+ wks</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> current flat 300pt/cycle cap, single tier. <strong>Prereq data:</strong> 12-month rolling tx count + on-time rate per customer_id.</p>
+      </div>
+
+      <div class="hypo-card challenges">
+        <div class="hypo-head"><span class="hypo-id">H5</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></span></div>
+        <p class="hypo-stmt"><span class="pill pill-mech">Repayment booster</span> — <strong>30 HC Points per on-time repayment for the first 3 cycles</strong> of a new loan — for <span class="pill pill-aud">new</span> borrowers on <span class="pill pill-sku">cash loan</span> drives <span class="pill pill-kpi">on-time repayment rate +5–9 pp</span> vs. no-per-cycle-reward control.</p>
+        <div class="hypo-meta">
+          <span class="tag challenges">Achievement</span><span class="tag aud">New</span><span class="tag sku">Cash loan</span><span class="tag effort-S">S · &lt;1 wk</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> current no-per-pmt-reward state. <strong>Prereq data:</strong> <code style="font-family:'DM Mono',monospace;font-size:11.5px">repayment_on_time</code> webhook from collections.</p>
+      </div>
+
+      <div class="hypo-card challenges">
+        <div class="hypo-head"><span class="hypo-id">H6</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></span></div>
+        <p class="hypo-stmt"><span class="pill pill-mech">4-week mission</span> — "Bayad-na-Bayad" — open app × complete tx × pay on-time stamp-card for <span class="pill pill-aud">occasional</span> borrowers on <span class="pill pill-sku">cash loan</span> drives <span class="pill pill-kpi">app DAU +15–22%</span> with 30–40% completion rate vs. no-mission control.</p>
+        <div class="hypo-meta">
+          <span class="tag challenges">Challenges</span><span class="tag aud">Occasional</span><span class="tag sku">Cash loan</span><span class="tag effort-M">M · 1–3 wks</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> existing Climb-to-Win single-step raffle cohort. <strong>Prereq data:</strong> daily app-open events + per-step webhook from MoEngage.</p>
+      </div>
+
+      <div class="hypo-card challenges">
+        <div class="hypo-head"><span class="hypo-id">H7</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></span></div>
+        <p class="hypo-stmt"><span class="pill pill-mech">Seasonal mission</span> — 45-day ber-months stack: transactions × streak × leaderboard; top reward <strong>loan-fee waiver up to ₱3,000</strong> — for <span class="pill pill-aud">high-value</span> borrowers on <span class="pill pill-sku">credit card</span> drives <span class="pill pill-kpi">Dec transaction volume +18–28%</span> vs. H6 baseline + Dec seasonal lift.</p>
+        <div class="hypo-meta">
+          <span class="tag challenges">Challenges</span><span class="tag aud">High-value</span><span class="tag sku">Credit card</span><span class="tag effort-M">M · 1–3 wks</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> prior-year Dec baseline + H6 mission-only cohort. <strong>Prereq data:</strong> streak state, leaderboard ranking per customer_id.</p>
+      </div>
+
+      <div class="hypo-card gamification">
+        <div class="hypo-head"><span class="hypo-id">H8</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span><span class="star-off">★</span></span></div>
+        <p class="hypo-stmt"><span class="pill pill-mech">7-day app-open streak</span> with daily Points trickle + bonus on completion for <span class="pill pill-aud">occasional</span> borrowers on <span class="pill pill-sku">product loan (POS partner)</span> drives <span class="pill pill-kpi">app DAU +10–16%</span> vs. no-progress-display control.</p>
+        <div class="hypo-meta">
+          <span class="tag gamification">Gamification</span><span class="tag aud">Occasional</span><span class="tag sku">Product loan</span><span class="tag effort-M">M · 1–3 wks</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> no streak visualisation; same Points volume delivered without progress surface. <strong>Prereq data:</strong> app-open events with timestamp + customer_id.</p>
+      </div>
+
+      <div class="hypo-card partner">
+        <div class="hypo-head"><span class="hypo-id">H9</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span><span class="star-off">★</span></span></div>
+        <p class="hypo-stmt">Expanding <span class="pill pill-mech">voucher marketplace</span> from 3–4 categories to <strong>~12 partners (Jollibee, Mercury, Watsons, Coffee Bean, SM Cinema, etc.)</strong> with auto-best-voucher at checkout for <span class="pill pill-aud">high-value</span> borrowers drives <span class="pill pill-kpi">points redemption rate +25–40%</span> vs. current manual-select control.</p>
+        <div class="hypo-meta">
+          <span class="tag partner">Partner rewards</span><span class="tag aud">High-value</span><span class="tag sku">All SKU</span><span class="tag effort-L">L · 3+ wks</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> current 3–4 category manual redemption. <strong>Prereq data:</strong> partner settlement agreements + voucher SKU catalog + checkout context.</p>
+      </div>
+
+      <div class="hypo-card gamification">
+        <div class="hypo-head"><span class="hypo-id">H10</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></span></div>
+        <p class="hypo-stmt">Moving <span class="pill pill-mech">per-transaction spin game</span> from MoEngage UI-only to T1-orchestrated rewards (Points / vouchers / tier progress) for <span class="pill pill-aud">active</span> borrowers on <span class="pill pill-sku">credit card</span> drives <span class="pill pill-kpi">transaction frequency +8–14%</span> and redemption +20–30% vs. no-reward-game control.</p>
+        <div class="hypo-meta">
+          <span class="tag gamification">Gamification</span><span class="tag aud">Active</span><span class="tag sku">Credit card</span><span class="tag effort-M">M · 1–3 wks</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> current spin-the-wheel in MoEngage with no real reward attached. <strong>Prereq data:</strong> txn-complete event → T1 IAPI → spin outcome.</p>
+      </div>
+
+      <div class="hypo-card personalized">
+        <div class="hypo-head"><span class="hypo-id">H11</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span></span></div>
+        <p class="hypo-stmt"><span class="pill pill-mech">Birthday surprise</span> — ₱100 Points drop + 10% fee-waiver voucher on customer's birthday for <span class="pill pill-aud">active</span> borrowers drives <span class="pill pill-kpi">within-30-day repeat transaction +6–10%</span> vs. no-birthday-trigger control.</p>
+        <div class="hypo-meta">
+          <span class="tag personalized">Personalised</span><span class="tag aud">Active</span><span class="tag sku">All SKU</span><span class="tag effort-S">S · &lt;1 wk</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> no birthday trigger in flight. <strong>Prereq data:</strong> customer_dob attribute (exists in mParticle) + cohort age filter.</p>
+      </div>
+
+      <div class="hypo-card tiers">
+        <div class="hypo-head"><span class="hypo-id">H12</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span></span></div>
+        <p class="hypo-stmt"><span class="pill pill-mech">Cross-product attach</span> — <strong>₱500 HC Points unlock</strong> when a cardholder activates HCQwarta OR vice versa, credited after first on-time repayment on the second product — for <span class="pill pill-aud">high-value</span> single-product customers drives <span class="pill pill-kpi">cross-product attach rate +10–16%</span> vs. no-bonus control.</p>
+        <div class="hypo-meta">
+          <span class="tag tiers">Cross-attach</span><span class="tag aud">High-value</span><span class="tag sku">Card + Cash loan</span><span class="tag effort-M">M · 1–3 wks</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> current organic cross-attach rate. <strong>Prereq data:</strong> product_portfolio attribute per customer_id.</p>
+      </div>
+
+      <div class="hypo-card discount">
+        <div class="hypo-head"><span class="hypo-id">H13</span><span class="hypo-stars"><span class="star-on">★</span><span class="star-on">★</span><span class="star-on">★</span><span class="star-off">★</span><span class="star-off">★</span></span></div>
+        <p class="hypo-stmt"><strong>5% loan-fee discount</strong> on second <span class="pill pill-mech">cash loan</span> within 90 days of full repayment of a first loan for <span class="pill pill-aud">lapsed</span> borrowers drives <span class="pill pill-kpi">re-application rate +4–8%</span> with margin floor of 85% (fee revenue intact).</p>
+        <div class="hypo-meta">
+          <span class="tag discount">Discount</span><span class="tag aud">Lapsed</span><span class="tag sku">Cash loan</span><span class="tag effort-S">S · &lt;1 wk</span>
+        </div>
+        <p class="hypo-control"><strong>Control:</strong> standard-fee re-application cohort. <strong>Prereq data:</strong> loan_fully_repaid_date + 90-day window check.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white" id="calendar">
+  <div class="wrap">
+    <div class="section-eyebrow">Layer 3 · 6-Month Challenge Calendar</div>
+    <h2>The calendar, <span class="accent">month by month.</span></h2>
+    <p class="section-lead">Every challenge carries a 12-field card — audience, SKU, mechanic, KPI, guardrail, budget cap, T1 primitives, expected outcome, graduate criterion, kill criterion, rollback plan, duration. Months 1–2 fix the transactional foundation. Months 3–4 introduce emotional layers once the first cohort's data is in. Months 5–6 stack winners.</p>
+
+    <div class="cal-wrap">
+      <div class="phase-band"><span class="p-dot"></span><span class="p-lbl">Months 1–2 · Transactional-heavy phase</span><span class="p-desc">Fix the foundation before pressing for engagement.</span></div>
+
+      <div class="month-block">
+        <div class="month-head">
+          <div class="m-num">
+            <div class="m-circle">1</div>
+            <div>
+              <div class="m-title">Month 1 · Activate + Reward the first loan</div>
+              <div class="m-sub">New-user welcome bonus + repayment booster · foundation tests</div>
+            </div>
+          </div>
+          <span class="m-tag">Transactional</span>
+        </div>
+        <div class="month-body">
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M1.1</span><span class="challenge-hypo-ref">↳ H3 · Welcome bonus</span></div>
+            <h3 class="challenge-title">₱100 Points on eKYC + first qualified repayment</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>New</dd>
+              <dt>SKU category</dt><dd>Cash loan (HCQwarta)</dd>
+              <dt>Duration</dt><dd>30 days</dd>
+              <dt>Control group</dt><dd>20%</dd>
+              <dt>Primary KPI</dt><dd>First-repay-on-time rate</dd>
+              <dt>Guardrail KPI</dt><dd>Default rate</dd>
+              <dt>Budget cap</dt><dd>₱1.0M (~$18K)</dd>
+              <dt>Rollback</dt><dd>auto · end-date + cap</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +8–14% on-time first-repayment in treatment vs. holdout.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>on-time rate lift ≥ 6 pp</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>default rate drops ≤ −1 pp / week</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>achievement-campaign</code><code>webhooks</code><code>addLoyaltyPoints</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M1.2</span><span class="challenge-hypo-ref">↳ H5 · Repayment booster</span></div>
+            <h3 class="challenge-title">30 Points per on-time repayment · first 3 cycles</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>New</dd>
+              <dt>SKU category</dt><dd>Cash loan</dd>
+              <dt>Duration</dt><dd>30 days (pilot)</dd>
+              <dt>Control group</dt><dd>20%</dd>
+              <dt>Primary KPI</dt><dd>On-time repayment rate</dd>
+              <dt>Guardrail KPI</dt><dd>Points liability / loan</dd>
+              <dt>Budget cap</dt><dd>₱2.0M (~$36K)</dd>
+              <dt>Rollback</dt><dd>auto · per-customer counter = 3</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +5–9 pp on-time repayment rate vs. holdout on matched cohort.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>on-time rate lift ≥ 4 pp</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>points liability &gt; ₱40 / loan</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>campaign</code><code>repayment_on_time event</code><code>setLoyaltyPoints</code><code>per-customer counter</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="month-block">
+        <div class="month-head">
+          <div class="m-num">
+            <div class="m-circle">2</div>
+            <div>
+              <div class="m-title">Month 2 · Unlock the earn currency + open referral</div>
+              <div class="m-sub">Lift the 300-pt cap via tiers + launch public referral</div>
+            </div>
+          </div>
+          <span class="m-tag">Transactional</span>
+        </div>
+        <div class="month-body">
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M2.1</span><span class="challenge-hypo-ref">↳ H4 · Tier ladder</span></div>
+            <h3 class="challenge-title">3-tier ladder Kasama → Kabalikat → Kapamilya, caps 300 / 600 / 1,000</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>Active</dd>
+              <dt>SKU category</dt><dd>All SKU</dd>
+              <dt>Duration</dt><dd>60 days (qualification cycle)</dd>
+              <dt>Control group</dt><dd>20%</dd>
+              <dt>Primary KPI</dt><dd>Monthly tx volume</dd>
+              <dt>Guardrail KPI</dt><dd>Points liability %</dd>
+              <dt>Budget cap</dt><dd>₱5.0M (~$90K)</dd>
+              <dt>Rollback</dt><dd>campaign end + tier revert</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +12–18% tx volume in last 30 days of tier-qualification window.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>top-tier tx volume lift ≥ 10%</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>points liability &gt; 2.5% of fee revenue</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>loyalty-program-tiers</code><code>achievements</code><code>value-maps</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M2.2</span><span class="challenge-hypo-ref">↳ H1 · Always-on referral</span></div>
+            <h3 class="challenge-title">₱150 + ₱100 on loan approval, +₱200 on first on-time repay</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>High-value advocates</dd>
+              <dt>SKU category</dt><dd>Cash loan</dd>
+              <dt>Duration</dt><dd>30 days (pilot)</dd>
+              <dt>Control group</dt><dd>20% advocate holdout</dd>
+              <dt>Primary KPI</dt><dd>New-customer acquisition</dd>
+              <dt>Guardrail KPI</dt><dd>Fraud rate · CAC</dd>
+              <dt>Budget cap</dt><dd>₱3.0M (~$54K)</dd>
+              <dt>Rollback</dt><dd>per-advocate cap + fraud flag</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +7–12% net new customers vs. paid-social benchmark at ₱350 CAC.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>CAC &lt; ₱250 and fraud &lt; 4%</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>fraud rate &gt; 8% or default &gt; portfolio norm</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>referral-campaign</code><code>coupons</code><code>multi-step-rules</code><code>webhooks</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-band emotional"><span class="p-dot"></span><span class="p-lbl">Months 3–4 · Emotional layer phase</span><span class="p-desc">Missions, streaks, surprise mechanics. Built on M1–M2 behavioural data.</span></div>
+
+      <div class="month-block">
+        <div class="month-head">
+          <div class="m-num">
+            <div class="m-circle">3</div>
+            <div>
+              <div class="m-title">Month 3 · Engage between bills</div>
+              <div class="m-sub">First mission + first streak — fix "low app engagement" pain directly</div>
+            </div>
+          </div>
+          <span class="m-tag" style="background:rgba(236,72,153,0.12);color:#fda4af;border:1px solid rgba(236,72,153,0.3)">Emotional</span>
+        </div>
+        <div class="month-body">
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M3.1</span><span class="challenge-hypo-ref">↳ H6 · "Bayad-na-Bayad" mission</span></div>
+            <h3 class="challenge-title">4-week stamp-card mission: open × transact × pay on-time</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>Occasional</dd>
+              <dt>SKU category</dt><dd>Cash loan</dd>
+              <dt>Duration</dt><dd>30 days</dd>
+              <dt>Control group</dt><dd>20%</dd>
+              <dt>Primary KPI</dt><dd>App DAU</dd>
+              <dt>Guardrail KPI</dt><dd>Mission cost / user</dd>
+              <dt>Budget cap</dt><dd>₱3.0M (~$54K)</dd>
+              <dt>Rollback</dt><dd>campaign-end date (day 30)</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +15–22% DAU in mission cohort with 30–40% completion.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>DAU lift ≥ 12% &amp; completion ≥ 25%</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>cost / user &gt; ₱60 with DAU lift &lt; 5%</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>achievement-campaign</code><code>webhooks (per step)</code><code>showNotification</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M3.2</span><span class="challenge-hypo-ref">↳ H8 · App-open streak</span></div>
+            <h3 class="challenge-title">7-day app-open streak with progress UI + Points bonus</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>Occasional</dd>
+              <dt>SKU category</dt><dd>Product loan (POS)</dd>
+              <dt>Duration</dt><dd>30 days</dd>
+              <dt>Control group</dt><dd>20%</dd>
+              <dt>Primary KPI</dt><dd>App DAU</dd>
+              <dt>Guardrail KPI</dt><dd>Points liability / user</dd>
+              <dt>Budget cap</dt><dd>₱1.5M (~$27K)</dd>
+              <dt>Rollback</dt><dd>campaign-end + streak-reset</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +10–16% DAU vs. no-streak-UI control with same Points delivered.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>DAU lift ≥ 8% and streak completion ≥ 30%</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>lift &lt; 3% (UI alone not enough)</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>achievements</code><code>collections</code><code>value-maps</code><code>showNotification</code><code>campaign-set</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="month-block">
+        <div class="month-head">
+          <div class="m-num">
+            <div class="m-circle">4</div>
+            <div>
+              <div class="m-title">Month 4 · Surface the rewards + add surprise</div>
+              <div class="m-sub">Voucher marketplace expansion + per-tx orchestrated game</div>
+            </div>
+          </div>
+          <span class="m-tag" style="background:rgba(236,72,153,0.12);color:#fda4af;border:1px solid rgba(236,72,153,0.3)">Emotional</span>
+        </div>
+        <div class="month-body">
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M4.1</span><span class="challenge-hypo-ref">↳ H9 · Voucher marketplace expansion</span></div>
+            <h3 class="challenge-title">Expand to 12 partners with auto-best-voucher at checkout</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>High-value + Active</dd>
+              <dt>SKU category</dt><dd>All SKU</dd>
+              <dt>Duration</dt><dd>60 days</dd>
+              <dt>Control group</dt><dd>20%</dd>
+              <dt>Primary KPI</dt><dd>Points redemption rate</dd>
+              <dt>Guardrail KPI</dt><dd>Partner cost / redemption</dd>
+              <dt>Budget cap</dt><dd>₱2.0M (~$36K) redemption subsidy</dd>
+              <dt>Rollback</dt><dd>catalog disable + budget-limit</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> redemption rate +25–40% vs. 3–4 category control.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>redemption rate +20% &amp; &gt;40% use auto-apply</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>partner settlement cost &gt; ₱25 / redemption</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>catalogs</code><code>per-partner-campaign</code><code>multi-application</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M4.2</span><span class="challenge-hypo-ref">↳ H10 · Per-transaction game spin</span></div>
+            <h3 class="challenge-title">Move spin-wheel rewards from MoEngage UI to T1 orchestration</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>Active</dd>
+              <dt>SKU category</dt><dd>Credit card</dd>
+              <dt>Duration</dt><dd>30 days</dd>
+              <dt>Control group</dt><dd>20%</dd>
+              <dt>Primary KPI</dt><dd>Tx frequency</dd>
+              <dt>Guardrail KPI</dt><dd>Reward cost / spin</dd>
+              <dt>Budget cap</dt><dd>₱2.0M (~$36K)</dd>
+              <dt>Rollback</dt><dd>campaign-end + reward-off toggle</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +8–14% tx frequency with +20–30% redemption in spin-active cohort.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>tx freq lift ≥ 6% and cost / spin &lt; ₱15</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>cost / spin &gt; ₱25 OR fraud abuse spike</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>campaign</code><code>IAPI spin-outcome event</code><code>addLoyaltyPoints</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-band stack"><span class="p-dot"></span><span class="p-lbl">Months 5–6 · Stack & scale phase</span><span class="p-desc">Combine winners from M1–4, test cross-mechanic interactions. Loser challenges stay killed.</span></div>
+
+      <div class="month-block">
+        <div class="month-head">
+          <div class="m-num">
+            <div class="m-circle">5</div>
+            <div>
+              <div class="m-title">Month 5 · Stack the Christmas rush</div>
+              <div class="m-sub">Seasonal mission (top reward) + family referral reactivation</div>
+            </div>
+          </div>
+          <span class="m-tag" style="background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3)">Stack</span>
+        </div>
+        <div class="month-body">
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M5.1</span><span class="challenge-hypo-ref">↳ H7 · "Bayanihan" Christmas mission</span></div>
+            <h3 class="challenge-title">45-day ber-months mission with loan-fee waiver top reward</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>High-value</dd>
+              <dt>SKU category</dt><dd>Credit card</dd>
+              <dt>Duration</dt><dd>45 days</dd>
+              <dt>Control group</dt><dd>15% (seasonal sensitivity)</dd>
+              <dt>Primary KPI</dt><dd>Dec tx volume</dd>
+              <dt>Guardrail KPI</dt><dd>Waiver cost / completer</dd>
+              <dt>Budget cap</dt><dd>₱5.0M (~$90K) + waiver pool</dd>
+              <dt>Rollback</dt><dd>campaign-end Jan 5</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +18–28% Dec tx volume on mission cohort above seasonal baseline and above M3.1 mission-only comparator.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>Dec tx lift ≥ 15% above seasonal baseline</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>waiver cost &gt; ₱1,500 / completer</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>achievement-campaign</code><code>leaderboard attribute</code><code>free-item-rule (waiver)</code><code>showNotification</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M5.2</span><span class="challenge-hypo-ref">↳ H2 · Family referral reactivation</span></div>
+            <h3 class="challenge-title">₱500 group bonus after 3 family members' first on-time repay</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>Lapsed</dd>
+              <dt>SKU category</dt><dd>Cash loan</dd>
+              <dt>Duration</dt><dd>60 days</dd>
+              <dt>Control group</dt><dd>20% (matched to H1)</dd>
+              <dt>Primary KPI</dt><dd>Reactivation rate</dd>
+              <dt>Guardrail KPI</dt><dd>Fraud · CAC</dd>
+              <dt>Budget cap</dt><dd>₱2.5M (~$45K)</dd>
+              <dt>Rollback</dt><dd>per-group-cap + fraud review</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +4–8% lapsed reactivation vs. H1 single-milestone cohort.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>reactivation +3% above H1 and fraud &lt; 5%</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>fraud &gt; 8% or cannibalises H1</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>referral-campaign</code><code>group-state achievement</code><code>tiered-payouts</code><code>manual-review-queue</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="month-block">
+        <div class="month-head">
+          <div class="m-num">
+            <div class="m-circle">6</div>
+            <div>
+              <div class="m-title">Month 6 · Cross-product attach + personalised moments</div>
+              <div class="m-sub">Unlock HC's dual-product edge + add birthday trigger at scale</div>
+            </div>
+          </div>
+          <span class="m-tag" style="background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3)">Stack</span>
+        </div>
+        <div class="month-body">
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M6.1</span><span class="challenge-hypo-ref">↳ H12 · Cross-product attach</span></div>
+            <h3 class="challenge-title">₱500 Points unlock on second-product first on-time repay</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>High-value single-product</dd>
+              <dt>SKU category</dt><dd>Credit card ↔ HCQwarta</dd>
+              <dt>Duration</dt><dd>30 days</dd>
+              <dt>Control group</dt><dd>20%</dd>
+              <dt>Primary KPI</dt><dd>Cross-product attach rate</dd>
+              <dt>Guardrail KPI</dt><dd>Attach default rate</dd>
+              <dt>Budget cap</dt><dd>₱3.0M (~$54K)</dd>
+              <dt>Rollback</dt><dd>one-time per customer_id</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +10–16% cross-attach rate vs. organic control.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>attach rate lift ≥ 8% &amp; default rate unchanged</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>attach default &gt; portfolio norm +1 pp</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>achievement-campaign</code><code>product_portfolio attribute</code><code>addLoyaltyPoints</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+          <div class="challenge">
+            <div class="challenge-head"><span class="challenge-id">M6.2</span><span class="challenge-hypo-ref">↳ H11 · Birthday surprise</span></div>
+            <h3 class="challenge-title">₱100 Points + 10% fee-waiver voucher on customer birthday</h3>
+            <dl class="ch-fields">
+              <dt>Audience</dt><dd>Active</dd>
+              <dt>SKU category</dt><dd>All SKU</dd>
+              <dt>Duration</dt><dd>Rolling — pilot 30 days</dd>
+              <dt>Control group</dt><dd>20%</dd>
+              <dt>Primary KPI</dt><dd>30-day repeat tx rate</dd>
+              <dt>Guardrail KPI</dt><dd>Voucher breakage cost</dd>
+              <dt>Budget cap</dt><dd>₱3.0M (~$54K)</dd>
+              <dt>Rollback</dt><dd>campaign-end + voucher expiry 14d</dd>
+            </dl>
+            <p class="ch-outcome"><strong>Expected outcome:</strong> +6–10% within-30-day repeat tx vs. no-trigger control.</p>
+            <div class="ch-criteria">
+              <div class="ch-crit-cell graduate"><span class="cl">Graduate if</span>repeat tx lift ≥ 5%</div>
+              <div class="ch-crit-cell kill"><span class="cl">Kill if</span>cost / triggered customer &gt; ₱150</div>
+            </div>
+            <p class="ch-prim"><span class="prim-lbl">T1 primitives</span><code>audience (dob match)</code><code>value-maps</code><code>createCoupon</code><code>addLoyaltyPoints</code><code>budget-limit</code><code>campaign-set</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-navy" id="loop">
+  <div class="wrap">
+    <div class="section-eyebrow">Layer 4 · Iteration Loop</div>
+    <h2>At the end of every month, <span class="accent">four steps, one decision per challenge.</span></h2>
+    <p class="section-lead">The roadmap is not the plan — the loop is the plan. Each month's results feed the next month's design. Winners graduate, losers auto-kill via T1's campaign-end date + budget-limit. Unclear results extend 30 days or redesign.</p>
+
+    <div class="loop-steps">
+      <div class="loop-step">
+        <div class="step-num">STEP 01</div>
+        <h4>Pull results</h4>
+        <p>Talon.One reporting API exports primary + guardrail KPIs per campaign set. No manual spreadsheet. No-bias-by-default.</p>
+      </div>
+      <div class="loop-step">
+        <div class="step-num">STEP 02</div>
+        <h4>Compare to criteria</h4>
+        <p>Every challenge had numeric graduate + kill thresholds at launch. Compare against both — not against narrative or hope.</p>
+      </div>
+      <div class="loop-step">
+        <div class="step-num">STEP 03</div>
+        <h4>Decide</h4>
+        <p>Three outcomes only. No "let's keep it running and see" — that's how noise becomes a program.</p>
+        <div class="loop-decide">
+          <div class="win">WINNER → always-on</div>
+          <div class="kil">LOSER → auto-kill</div>
+          <div class="unc">UNCLEAR → extend 30d</div>
+        </div>
+      </div>
+      <div class="loop-step">
+        <div class="step-num">STEP 04</div>
+        <h4>Update roadmap</h4>
+        <p>Next month's challenges may shift. Schedule winner-stacking for months 5–6. Kill a future test that no longer makes sense given learnings.</p>
+      </div>
+    </div>
+
+    <div class="lab-callout">
+      <div class="lab-icon">🧪</div>
+      <div>
+        <h4>The sandbox is the permanent lab — not a demo that gets thrown away.</h4>
+        <p>The same Talon.One environment that runs M1.1–M6.2 in this roadmap is the same environment that runs Month 12, Month 24, and the test you'll design on a Tuesday morning in 2027. One instance, versioned campaigns, full audit log. Never rebuild.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next-section" id="next">
+  <div class="wrap">
+    <div style="color:#fff;margin-bottom:48px">
+      <div class="section-eyebrow" style="background:rgba(255,255,255,0.12);color:var(--lime);border-color:rgba(200,242,52,0.4)">Next steps</div>
+      <h2 style="color:#fff">What to do with this roadmap.</h2>
+      <p style="font-size:16px;line-height:1.55;color:rgba(255,255,255,0.85);max-width:800px">Two paths — both consume the roadmap's JSON config directly. Pick based on whether Home Credit wants a live prototype or a deck first.</p>
+    </div>
+    <div class="next-grid">
+      <div class="next-card">
+        <span class="next-skill">sandbox-demo-builder</span>
+        <h3>Build Months 1–3 as live T1 campaigns</h3>
+        <p>Reads <code style="font-family:'DM Mono',monospace;font-size:12px;background:rgba(255,255,255,0.12);padding:1px 5px;border-radius:3px">home_credit_philippines_roadmap.json</code> and instantiates M1.1, M1.2, M2.1, M2.2, M3.1, M3.2 as real campaign sets on a Talon.One sandbox.</p>
+        <a class="next-cta" href="#">Run sandbox-demo-builder →</a>
+        <ul>
+          <li>Applications, attributes, catalogs, audiences set up automatically</li>
+          <li>Each challenge built with full primitives per the JSON spec</li>
+          <li>Campaign-end + budget-limit enforced — no runaway tests</li>
+        </ul>
+      </div>
+      <div class="next-card">
+        <span class="next-skill">master-pitch-deck  ·  talon-one-pitch-builder</span>
+        <h3>Wrap the roadmap into a Home Credit deck</h3>
+        <p>Either skill can turn the roadmap into a prospect-ready narrative. master-pitch-deck frames it as the Talon.One value story at scale. talon-one-pitch-builder stays closer to the Home Credit-specific competitive context.</p>
+        <a class="next-cta" href="#">Generate a pitch deck →</a>
+        <ul>
+          <li>Reuses the same hypothesis and calendar data — no re-derivation</li>
+          <li>Prospect-branded (HC red accent on T1 base palette)</li>
+          <li>Suitable for internal champion circulation before the next exec sync</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <h5>Home Credit Philippines · 6-Month Experimentation Roadmap</h5>
+        <p>Generated by <code>loyalty-experimentation-roadmap</code> skill · schema v1.0 · 2026-04-22. Built from the Q2 2026 competitive analysis across Cashalo, BillEase, Afterpay, Kredivo vs Home Credit PH.</p>
+        <p style="margin-top:10px">Thirteen hypotheses · twelve calendar challenges · pilot budget ~₱33M (~$590K USD) across six months.</p>
+      </div>
+      <div>
+        <h5>Source</h5>
+        <ul>
+          <li>Home Credit PH Competitive Loyalty Analysis · Q2 2026</li>
+          <li>Talon.One brand guidelines v1</li>
+          <li>Mechanics library / primitives mapping</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Hand-off</h5>
+        <ul>
+          <li><code>home_credit_philippines_roadmap.json</code></li>
+          <li>Consumed by <code>sandbox-demo-builder</code></li>
+          <li>Reused by <code>master-pitch-deck</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
